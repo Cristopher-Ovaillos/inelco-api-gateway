@@ -24,6 +24,20 @@
           }
         }
       }
+    },
+    "/health/": {
+      "get": {
+        "tags": [
+          "Health"
+        ],
+        "summary": "Estado del gateway y de cada servicio, consultando el ping de cada uno",
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "gateway, users, tickets y chat en \"ok\" o \"caido\""
+          }
+        }
+      }
     }
   }
 }

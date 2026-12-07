@@ -5,6 +5,7 @@ import { config } from './config/index.ts';
 import { errorHandler } from './core/errors/errorHandler.ts';
 import { swaggerAuth } from './core/middlewares/swaggerAuth.ts';
 import routes from './routes.ts';
+import { montarGateway } from './modules/gateway/gateway.proxy.ts';
 import swaggerUi from 'swagger-ui-express';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -34,6 +35,7 @@ export const createApp = async (): Promise<Application> => {
   }
 
   app.use(config.api.prefix, routes);
+  montarGateway(app);
   app.use(errorHandler);
 
   return app;
