@@ -50,7 +50,7 @@ const crearProxy = (ruta: RutaServicio) => {
 
 export const montarGateway = (app: Application): void => {
     app.use(config.api.prefix, limpiarCabeceras);
-    app.use(config.api.prefix, bloquearRutasInternas);
+    app.use(bloquearRutasInternas);
     for (const ruta of rutasServicios) {
         app.use(crearProxy(ruta));
     }
