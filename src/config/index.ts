@@ -51,5 +51,10 @@ export const config = {
     ai: {
         url: process.env.AI_SERVICE_URL || '',
         apiKey: process.env.AI_SERVICE_API_KEY || ''
+    },
+    servicios: {// servicios - ms
+        users: process.env.USERS_URL || 'http://localhost:3001',
+        tickets: process.env.TICKETS_URL|| 'http://localhost:3002',
+        chat: process.env.CHAT_URL || 'http://localhost:3003'
     }
 };
