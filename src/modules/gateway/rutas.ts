@@ -1,0 +1,54 @@
+import {config} from '../../config/index.ts';
+export type NombreServicio = 'users'|'tickets'|'chat';
+/**
+ * debemios identificar a que serivcio le toca tal ruta, creamos con
+ * 
+ * 
+ */
+export interface RutaServicio{
+    servicio: NombreServicio;
+    destino: string;
+    prefijos: string[];
+}
+
+
+export const rutasServicios: RutaServicio[] = [
+    {
+        servicio: 'users',
+        destino: config.servicios.users,
+        prefijos: ['/auth', '/usuarios', '/clientes', '/empleados', '/permisos', '/especialidades', '/estados-empleo'],
+    },
+    {
+        servicio: 'tickets',
+        destino: config.servicios.tickets,
+        prefijos: [
+            '/consultas', '/soluciones', '/topicos', '/prioridades',
+            '/estados-consulta', '/origenes-solucion', '/estados-solucion', '/tipos-solucion',
+        ],
+    },
+    {
+        servicio: 'chat',
+        destino: config.servicios.chat,
+        prefijos: ['/chats', '/roles-chat', '/tipos-remitente'],
+    },
+];
+
+export const rutaCoincide = (rutaCompleta:string, prefijos: string[]):boolean =>{
+    //valido prefijo limitado exacto, no acepto rutas como '/api/chats-x' si el prefijo es chat se queda ahi
+    for (const prefijo of prefijos){
+        //prefix /api
+        const base=config.api.prefix + prefijo;
+        if (rutaCompleta === base) {
+            return true;
+        }
+
+        if (rutaCompleta.startsWith(base + '/')) {
+            return true;
+        }
+
+        
+
+    }
+
+    return false;
+};
