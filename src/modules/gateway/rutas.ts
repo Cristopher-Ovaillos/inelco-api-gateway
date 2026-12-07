@@ -46,9 +46,20 @@ export const rutaCoincide = (rutaCompleta:string, prefijos: string[]):boolean =>
             return true;
         }
 
-        
 
     }
 
     return false;
 };
+
+
+export const esRutaInterna = (metodo: string, rutaCompleta:string):boolean => {
+    //crear una sala (POST /chats) la hace tickets por dentro y no debe llegar desde afuera
+    const base = config.api.prefix + '/chats';
+
+    if (metodo !== 'POST') {
+        return false;
+    }
+
+    return rutaCompleta == base ||  rutaCompleta === base + '/'; 
+}
