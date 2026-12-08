@@ -7,6 +7,8 @@ import { AppError } from '../../core/errors/AppError.ts';
 import { type ApiErrorResponse } from '../../types/api.ts';
 import { limpiarCabeceras } from '../../core/middlewares/limpiarCabeceras.ts';
 import { rutasServicios, rutaCoincide, esRutaInterna, type RutaServicio } from './rutas.ts';
+import { verificarToken } from '../../core/middlewares/verificarToken.ts';
+
 
 const bloquearRutasInternas = (req: Request, _res: Response, next: NextFunction): void => {
     if (esRutaInterna(req.method, req.path)) {
@@ -48,9 +50,11 @@ const crearProxy = (ruta: RutaServicio) => {
     });
 };
 
+
 export const montarGateway = (app: Application): void => {
     app.use(config.api.prefix, limpiarCabeceras);
     app.use(bloquearRutasInternas);
+    app.use(config.api.prefix, verificarToken);        // nueva
     for (const ruta of rutasServicios) {
         app.use(crearProxy(ruta));
     }
