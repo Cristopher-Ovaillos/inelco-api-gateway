@@ -52,6 +52,11 @@ export const config = {
         url: process.env.AI_SERVICE_URL || '',
         apiKey: process.env.AI_SERVICE_API_KEY || ''
     },
+    // de donde salen los tokens (dominio del tenant) y para que api tienen que haber sido emitidos
+    auth0: {
+        dominio: process.env.AUTH0_DOMAIN || '',
+        audience: process.env.AUTH0_AUDIENCE || ''
+    },
     servicios: {// servicios - ms
         users: process.env.USERS_URL || 'http://localhost:3001',
         tickets: process.env.TICKETS_URL|| 'http://localhost:3002',
