@@ -22,8 +22,8 @@ export const verificarToken = async (req: Request, res: Response, next: NextFunc
             issuer: emisor,
             audience: config.auth0.audience,
         });
-        //sub es lo que vincula mi bd con auth0
-        res.locals.sub = resultado.payload.sub; // res.locals lo ofrece express para que un middleware le deje un dato al sigueitne osea las claves publicas
+        // el sub une la cuenta de Auth0 con nuestra base. res.locals dura solo esta peticion
+        res.locals.sub = resultado.payload.sub;
     } catch (error) {
         logger.warn(error, 'token rechazado');
         throw new AppError('El token no es válido o venció', 401, true);
