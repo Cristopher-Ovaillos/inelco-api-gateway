@@ -61,5 +61,7 @@ export const esRutaInterna = (metodo: string, rutaCompleta:string):boolean => {
         return false;
     }
 
-    return rutaCompleta == base ||  rutaCompleta === base + '/'; 
+    // express toma /chats// como /chats: se quitan las barras finales antes de comparar
+    const sinBarrasFinales = rutaCompleta.replace(/\/+$/, '');
+    return sinBarrasFinales === base;
 }
