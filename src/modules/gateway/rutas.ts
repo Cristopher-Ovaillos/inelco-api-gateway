@@ -54,7 +54,8 @@ export const rutaCoincide = (rutaCompleta:string, prefijos: string[]):boolean =>
 
 
 export const esRutaInterna = (metodo: string, rutaCompleta:string):boolean => {
-    //crear una sala (POST /chats) la hace tickets por dentro y no debe llegar desde afuera
+    //crear una sala (POST /chats) y sumar al tecnico (/chats/internos/...) lo hace tickets por dentro
+    //y no debe llegar desde afuera
     const base = config.api.prefix + '/chats';
 
     if (metodo !== 'POST') {
@@ -63,7 +64,9 @@ export const esRutaInterna = (metodo: string, rutaCompleta:string):boolean => {
 
     // express toma /chats// como /chats: se quitan las barras finales antes de comparar
     const sinBarrasFinales = rutaCompleta.replace(/\/+$/, '');
-    return sinBarrasFinales === base;
+    // express no distingue mayusculas en las rutas, asi que la comparacion tampoco
+    const ruta = sinBarrasFinales.toLowerCase();
+    return ruta === base || ruta.startsWith(base + '/internos');
 }
 
 // lo unico que se usa sin iniciar sesion: la consulta comercial de un invitado y sus topicos
