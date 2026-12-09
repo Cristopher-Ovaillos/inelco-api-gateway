@@ -28,7 +28,8 @@ export  const expressLoader = ({app}: {app: Application}) : void =>{
     //limitador de peticiones para prevenir ataques de fuerza bruta
     const limiter = rateLimit({
         windowMs: 15 * 60 * 1000, // 15 minutos
-        limit: 100, // max de peticiones por ventana (windowMs) y por IP
+        // el portal consulta el chat cada pocos segundos y varias personas pueden salir por la misma IP: con 100 se bloqueaba el uso normal
+        limit: 1000, // max de peticiones por ventana (windowMs) y por IP
         standardHeaders: true, // devuelve info de limitacion en headers
         legacyHeaders: false, // desactiva los headers X-RateLimit-* antiguos
         message: {status: 429, message: 'Demasiadas peticiones, por favor intente mas tarde.'},
