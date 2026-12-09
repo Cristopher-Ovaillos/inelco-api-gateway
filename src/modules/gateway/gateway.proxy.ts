@@ -9,6 +9,7 @@ import { limpiarCabeceras } from '../../core/middlewares/limpiarCabeceras.ts';
 import { rutasServicios, rutaCoincide, esRutaInterna, type RutaServicio } from './rutas.ts';
 import { verificarToken } from '../../core/middlewares/verificarToken.ts';
 import { resolverIdentidad } from '../../core/middlewares/resolverIdentidad.ts';
+import { enviarSesion } from './sesion.ts';
 
 
 const bloquearRutasInternas = (req: Request, _res: Response, next: NextFunction): void => {
@@ -58,6 +59,10 @@ export const montarGateway = (app: Application): void => {
     // el orden importa: resolverIdentidad usa el sub que deja verificarToken
     app.use(config.api.prefix, verificarToken);
     app.use(config.api.prefix, resolverIdentidad);
+    // como se lee: el primer argumento dice cuando y el segundo que hacer.
+    // app.use('/api', f) corre f con cualquier metodo en /api y en todo lo que cuelga de /api/ (no en /apix).
+    // app.get('/api/auth/me', f) corre f solo con GET y esa direccion. va aca para que ya haya pasado por el token
+    app.get(config.api.prefix + '/auth/me', enviarSesion);
     for (const ruta of rutasServicios) {
         app.use(crearProxy(ruta));
     }

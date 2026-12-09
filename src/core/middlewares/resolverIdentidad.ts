@@ -65,6 +65,8 @@ export const resolverIdentidad = async (req: Request, res: Response, next: NextF
     // una cabecera es texto: las listas viajan separadas por coma
     req.headers['x-permisos'] = identidad.permisos.join(',');
     req.headers['x-especialidades'] = identidad.especialidades.join(',');
+    // queda guardada por si responde el gateway mismo (GET /auth/me)
+    res.locals.identidad = identidad;
 
     next();
 };
