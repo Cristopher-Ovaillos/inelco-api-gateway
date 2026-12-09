@@ -69,11 +69,19 @@ export const esRutaInterna = (metodo: string, rutaCompleta:string):boolean => {
     return ruta === base || ruta.startsWith(base + '/internos');
 }
 
-// lo unico que se usa sin iniciar sesion: la consulta comercial de un invitado y sus topicos
+// lo unico que se usa sin iniciar sesion: la consulta comercial de un invitado, sus topicos y su conversacion
 export const esRutaPublica = (metodo: string, rutaCompleta: string): boolean => {
     const publicas = [
         'GET ' + config.api.prefix + '/topicos/comerciales',
         'POST ' + config.api.prefix + '/consultas/comerciales',
     ];
-    return publicas.includes(metodo + ' ' + rutaCompleta);
+    if (publicas.includes(metodo + ' ' + rutaCompleta)) {
+        return true;
+    }
+
+    // la sala del invitado lleva el codigo en la direccion. [^/]+ = un solo tramo, lo que sea sin barras
+    const base = config.api.prefix + '/chats/invitado/';
+    const salaDeInvitado = new RegExp('^' + base + '[^/]+/mensajes$');
+    const leeOEscribe = metodo === 'GET' || metodo === 'POST';
+    return leeOEscribe && salaDeInvitado.test(rutaCompleta);
 };
