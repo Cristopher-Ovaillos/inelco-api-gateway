@@ -65,3 +65,12 @@ export const esRutaInterna = (metodo: string, rutaCompleta:string):boolean => {
     const sinBarrasFinales = rutaCompleta.replace(/\/+$/, '');
     return sinBarrasFinales === base;
 }
+
+// lo unico que se usa sin iniciar sesion: la consulta comercial de un invitado y sus topicos
+export const esRutaPublica = (metodo: string, rutaCompleta: string): boolean => {
+    const publicas = [
+        'GET ' + config.api.prefix + '/topicos/comerciales',
+        'POST ' + config.api.prefix + '/consultas/comerciales',
+    ];
+    return publicas.includes(metodo + ' ' + rutaCompleta);
+};
